@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>YouTube Watch Together + Live Chat</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.svg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-glow"></div>
+        <h1>YouTube Watch Together</h1>
+        <p class="subtitle">Sync video. Chat live. Enjoy together.</p>
+      </div>
+      <div class="room-controls glass">
+        <input class="input" id="name" placeholder="Your name" />
+        <input class="input" id="room" placeholder="Room ID (e.g., movie-night)" />
+        <input class="input" id="videoUrl" placeholder="YouTube URL or ID (e.g., https://youtu.be/dQw4w9WgXcQ)" />
+        <button class="btn primary" id="joinBtn">Join Room</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="left">
+        <div id="player"></div>
+        <div class="video-controls">
+          <button class="btn" id="playBtn">Play</button>
+          <button class="btn" id="pauseBtn">Pause</button>
+          <button class="btn" id="seekBtn">Seek +10s</button>
+          <button class="btn outline" id="loadBtn">Load Video</button>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="sidebar-tabs">
+          <button class="tab-btn active" data-target="participants">Participants</button>
+          <button class="tab-btn" data-target="chat">Chat</button>
+        </div>
+        <div class="participants glass" data-pane="participants">
+          <h3>Participants</h3>
+          <ul id="participantsList"></ul>
+        </div>
+
+        <div class="chat glass" data-pane="chat">
+          <h3>Live Chat</h3>
+          <div id="messages" class="messages"></div>
+          <form id="chatForm">
+            <input class="input" id="chatInput" autocomplete="off" placeholder="Say something..." />
+            <button class="btn primary">Send</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <small>Simple demo — synchronizes play/pause/seek and supports live chat using Socket.io</small>
+      <br/>
+      <small>Built by <strong>Auj Khan</strong> · <a href="mailto:khanauj60@gmail.com">khanauj60@gmail.com</a></small>
+    </footer>
+  </div>
+
+  <button id="floatingJoin" class="floating-join btn primary" title="Join Room">Join</button>
+
+  <!-- Socket.IO client via CDN for Netlify-hosted frontend -->
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <!-- Runtime config: set SOCKET_SERVER_URL via ?server=... or localStorage('socketServerUrl') -->
+  <script>
+    (function(){
+      try {
+        const url = new URL(location.href);
+        const qServer = url.searchParams.get('server');
+        if(qServer) localStorage.setItem('socketServerUrl', qServer);
+        const saved = localStorage.getItem('socketServerUrl');
+        // If on localhost, default to same origin; otherwise require saved URL
+        window.SOCKET_SERVER_URL = saved || (location.hostname === 'localhost' ? '' : '');
+      } catch(e){ /* no-op */ }
+    })();
+  </script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="/client.js"></script>
+</body>
+</html>

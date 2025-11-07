@@ -1,0 +1,21 @@
+{
+  "name": "youtube-watch-together",
+  "version": "1.0.0",
+  "description": "Simple YouTube watch-together app with live chat using Express and Socket.io",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "Auj Khan <khanauj60@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
